@@ -93,6 +93,35 @@ Product Backlog estruturado em *User Stories* Scrum numeradas, elaborado a parti
 - [ ] Identificação clara do adversário como robô quando selecionado manualmente.
 - [ ] Configuração da partida contra o robot (tempo por turno, minutos por jogador e quem joga primeiro).
 
+#### Resultados dos testes de aceitação (US-08)
+
+Testes implementados por **Carmen González (98455)** — cenário `UserStoryTest8` em `TestSuite_98455.side` e classes `UserStory8` / `UserStory8Test`.
+
+| Funcionalidade testada | Resultado |
+| :--- | :--- |
+| Botão *Play vs robot* disponível | ✅ Passa |
+| Adversário identificado como robô (avatar) | ✅ Passa |
+| *Set unlimited time* (tempo por turno e minutos por jogador ilimitados) | ✅ Passa |
+| *Custom options* — tempo por turno (ex.: 15 segundos) | ✅ Passa |
+| *Custom options* — minutos por jogador (ex.: 5 minutos) | ✅ Passa |
+| *Custom time control* — valores livres (ex.: 25 segundos e 4 minutos) | ✅ Passa |
+| *Custom options* — *Who plays first?* = *Random* | ✅ Passa |
+| *Custom options* — *Who plays first?* = *I start first* | ❌ Defeito encontrado |
+| *Custom options* — *Who plays first?* = *Opponent starts first* | ❌ Defeito encontrado |
+
+> ⚠️ **Defeito encontrado:** na janela *Game settings* da partida contra o robot, ao escolher
+> *I start first* ou *Opponent starts first* na opção *Who plays first?* e carregar em *Save settings*,
+> a escolha não é guardada: ao reabrir as definições, o resumo continua a mostrar `Who plays first? Random`.
+> Os testes automáticos que verificam estas duas opções estão marcados como desativados (`@Disabled`)
+> até o defeito ser corrigido.
+
+> ℹ️ **Nota sobre o cenário Selenium:** no cenário `UserStoryTest8` foi escolhida a opção *Random* em
+> *Who plays first?*, e não *I start first* ou *Opponent starts first*. Com qualquer uma dessas duas opções,
+> a verificação seguinte (`assert text` à espera de `Who plays first? I start first` ou
+> `Who plays first? Opponent starts first`) falharia sempre por causa do defeito acima, e o cenário
+> terminaria com erro sem chegar a testar as restantes funcionalidades. Por isso, o cenário verifica apenas
+> o comportamento que funciona, e o defeito fica documentado nesta secção e nos testes desativados.
+
 ### US-09 — Jogar com um amigo através de hiperligação direta (*Play with a friend*)
 > **Enquanto** jogador, **quero** gerar uma sala privada e partilhar uma hiperligação única com um amigo, **para que** possamos jogar Batalha Naval num clique.
 
