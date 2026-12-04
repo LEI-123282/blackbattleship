@@ -91,7 +91,7 @@ Product Backlog estruturado em *User Stories* Scrum numeradas, elaborado a parti
 
 - [ ] Disponibilidade 24/7.
 - [ ] Identificação clara do adversário como robô quando selecionado manualmente.
-- [ ] Disponibilidade de múltiplos níveis de dificuldade.
+- [ ] Configuração da partida contra o robot (tempo por turno, minutos por jogador e quem joga primeiro).
 
 ### US-09 — Jogar com um amigo através de hiperligação direta (*Play with a friend*)
 > **Enquanto** jogador, **quero** gerar uma sala privada e partilhar uma hiperligação única com um amigo, **para que** possamos jogar Batalha Naval num clique.
