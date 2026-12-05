@@ -124,9 +124,16 @@ public class UserStory8 {
     private static final By NICKNAME_CONTINUE_BUTTON =
             By.xpath("//mat-dialog-container//button[contains(., 'Continue')]");
 
-    /** Avatar do adversário (robô) no ecrã de jogo. */
+    /** Avatar do adversário (robô) no ecrã de jogo (3.ª imagem de avatar da página). */
     private static final By OPPONENT_AVATAR =
-            By.cssSelector(".ng-star-inserted:nth-child(3) > .app-user-avatar img");
+            By.xpath("(//img[@alt='avatar image'])[3]");
+
+    /** Botão "Abort game", que só existe quando a partida já começou. */
+    private static final By ABORT_GAME_BUTTON =
+            By.xpath("//button[contains(., 'Abort game')]");
+
+    /** Tempo para o site terminar a ligação ao servidor antes de aceitar novas partidas. */
+    private static final long SITE_READY_PAUSE_MS = 5000;
 
     // -------------------------------------------------------------------- estado
 
@@ -289,12 +296,35 @@ public class UserStory8 {
      * @param nickname nickname a usar caso seja pedido
      */
     public void startGameVsRobot(String nickname) {
-        click(PLAY_VS_ROBOT_BUTTON);
-        enterNicknameIfAsked(nickname);
+        for (int attempt = 1; attempt <= 2; attempt++) {
+            sleep(SITE_READY_PAUSE_MS); // o site ignora o clique se ainda não estiver ligado ao servidor
+            click(PLAY_VS_ROBOT_BUTTON);
+            enterNicknameIfAsked(nickname);
+            if (gameStarted()) {
+                return;
+            }
+            reload(); // o botão ficou a girar: recarregar e tentar outra vez
+        }
+    }
+
+    /**
+     * Indica se a partida começou, esperando até 15 segundos pelo botão "Abort game".
+     *
+     * @return {@code true} se a partida começou
+     */
+    private boolean gameStarted() {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(15))
+                    .until(ExpectedConditions.visibilityOfElementLocated(ABORT_GAME_BUTTON));
+            return true;
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 
     /** Espera (até 30 segundos) que o avatar do adversário apareça. */
     public void waitForOpponent() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(ABORT_GAME_BUTTON));
         wait.until(ExpectedConditions.visibilityOfElementLocated(OPPONENT_AVATAR));
         highlight(driver.findElement(OPPONENT_AVATAR));
     }
@@ -448,8 +478,17 @@ public class UserStory8 {
 
     /** Pausa a execução para simular o ritmo de um utilizador humano. */
     private void pause() {
+        sleep(HUMAN_PAUSE_MS);
+    }
+
+    /**
+     * Pausa a execução durante o tempo indicado.
+     *
+     * @param millis tempo em milissegundos
+     */
+    private void sleep(long millis) {
         try {
-            Thread.sleep(HUMAN_PAUSE_MS);
+            Thread.sleep(millis);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
