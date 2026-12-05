@@ -1,0 +1,652 @@
+{
+  "id": "0f1065c2-8586-4907-8368-696b97b85595",
+  "version": "2.0",
+  "name": "TestSuite_98455",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [{
+    "id": "439dd75b-a3b3-4cd7-9098-9637ec699b13",
+    "name": "UserStoryTest8",
+    "commands": [{
+      "id": "8a214cd8-dc20-4332-b779-1755b0a36998",
+      "comment": "Abrir a página da Batalha Naval",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "fd29804e-89f6-446f-b93c-fa501b24ff5c",
+      "comment": "Inicialização da dimensão da janela",
+      "command": "setWindowSize",
+      "target": "733x709",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "43d08b46-f701-43ba-8f92-ac40084591a9",
+      "comment": "Verificar que o modo \"Play vs robot\" está disponível",
+      "command": "assertElementPresent",
+      "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "29466ae2-64bb-44de-875a-f33447f2a212",
+      "comment": "Abrir as definições da partida contra o robot",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .mat-mdc-button-touch-target",
+      "targets": [
+        ["css=.cdk-focused > .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "38d3c40e-a7f0-4bbe-b503-e41a2a3041a1",
+      "comment": "Verificar a opção \"Time per turn\"",
+      "command": "assertElementPresent",
+      "target": "xpath=//div[contains(text(), 'Time per turn:')]",
+      "targets": [
+        ["css=.overflow-y-auto > .mat-mdc-select > div:nth-child(1)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "9b8854f3-a105-4b79-b2f9-aaef4d8657c3",
+      "comment": "Verificar a opção \"Minutes per player\"",
+      "command": "assertElementPresent",
+      "target": "xpath=//div[contains(text(), 'Minutes per player:')]",
+      "targets": [
+        ["css=.mat-mdc-select > div:nth-child(2)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[2]", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b04be6d1-2902-4ede-a52b-e6317f3eb2fc",
+      "comment": "Verificar a opção \"Who plays first?\"",
+      "command": "assertElementPresent",
+      "target": "xpath=//div[contains(text(), 'Who plays first?')]",
+      "targets": [
+        ["css=.mat-mdc-select > div:nth-child(3)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[3]", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "7a55513e-0332-446a-9e57-9c883140ac66",
+      "comment": "Reabrir as definições da partida contra o robot",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .mat-mdc-button-touch-target",
+      "targets": [
+        ["css=.cdk-focused > .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b88268a8-1ae4-412e-9871-776f84c4f0cc",
+      "comment": "Escolher tempo ilimitado",
+      "command": "click",
+      "target": "xpath=//button[contains(., 'Set unlimited time')]",
+      "targets": [
+        ["css=.btn-sm:nth-child(1)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp1']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[4]/button", "xpath:idRelative"],
+        ["xpath=//div[4]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Set unlimited time')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e81b0ef4-2262-469b-b244-a8f5b4bd5b38",
+      "comment": "Guardar as definições",
+      "command": "click",
+      "target": "xpath=//button[contains(., 'Save settings')]",
+      "targets": [
+        ["css=.gap-1 > .front", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp1']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/footer/app-juicy-button/button/span[2]", "xpath:idRelative"],
+        ["xpath=//footer/app-juicy-button/button/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Save settings')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "fc5bd9e8-e279-433b-9d42-884eac23eb83",
+      "comment": "Recarregar a página para aplicar as definições",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "e40bf8a0-9a84-4e86-bb23-5618c4cf7844",
+      "comment": "Abrir as definições",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .mat-mdc-button-touch-target",
+      "targets": [
+        ["css=.cdk-focused > .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "63807eb3-88c3-4c17-b88c-8e8f232a1853",
+      "comment": "Verificar que o tempo por turno é ilimitado",
+      "command": "assertText",
+      "target": "xpath=//div[contains(text(), 'Time per turn:')]",
+      "targets": [
+        ["css=.mat-mdc-select > .ng-star-inserted:nth-child(1)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp2']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div", "xpath:position"]
+      ],
+      "value": "Time per turn: Unlimited"
+    }, {
+      "id": "cdf141ff-8436-4b43-94b4-3ac0f3ee28b4",
+      "comment": "Verificar que os minutos por jogador são ilimitados",
+      "command": "assertText",
+      "target": "xpath=//div[contains(text(), 'Minutes per player:')]",
+      "targets": [
+        ["css=.mat-mdc-select > .ng-star-inserted:nth-child(2)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp2']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[2]", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div[2]", "xpath:position"]
+      ],
+      "value": "Minutes per player: Unlimited"
+    }, {
+      "id": "4bec317e-6acb-44c2-936e-c88ca08d35f4",
+      "comment": "Abrir as opções personalizadas",
+      "command": "click",
+      "target": "xpath=//button[contains(., 'Custom options')]",
+      "targets": [
+        ["css=.btn-sm", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp2']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[4]/button", "xpath:idRelative"],
+        ["xpath=//div[4]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Custom options')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "c30b2bb9-fe0e-4a66-80d5-1f364400e5af",
+      "comment": "Abrir a lista \"Time per turn\"",
+      "command": "click",
+      "target": "xpath=(//app-game-settings-dialog//*[starts-with(@id, 'mat-select-value')])[2]",
+      "targets": [
+        ["id=mat-select-value-serverApp3", "id"],
+        ["css=#mat-select-value-serverApp3", "css:finder"],
+        ["xpath=//div[@id='mat-select-value-serverApp3']", "xpath:attributes"],
+        ["xpath=//mat-select[@id='mat-select-serverApp3']/div/div", "xpath:idRelative"],
+        ["xpath=//section/div/div/mat-select/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "105a9bfd-beec-4357-b493-81b34fd06c8f",
+      "comment": "Escolher 15 segundos por turno",
+      "command": "click",
+      "target": "xpath=//mat-option[contains(., '15 seconds')]",
+      "targets": [
+        ["id=mat-option-serverApp40", "id"],
+        ["css=#mat-option-serverApp40", "css:finder"],
+        ["xpath=//mat-option[@id='mat-option-serverApp40']", "xpath:attributes"],
+        ["xpath=//div[@id='mat-select-serverApp3-panel']/mat-option[2]", "xpath:idRelative"],
+        ["xpath=//mat-option[2]", "xpath:position"],
+        ["xpath=//mat-option[contains(.,'15 seconds')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "526e1e95-edd4-49c0-9784-4f4a6ccdbb6d",
+      "comment": "Abrir a lista \"Minutes per player\"",
+      "command": "click",
+      "target": "xpath=(//app-game-settings-dialog//*[starts-with(@id, 'mat-select-value')])[3]",
+      "targets": [
+        ["id=mat-select-value-serverApp4", "id"],
+        ["css=#mat-select-value-serverApp4", "css:finder"],
+        ["xpath=//div[@id='mat-select-value-serverApp4']", "xpath:attributes"],
+        ["xpath=//mat-select[@id='mat-select-serverApp4']/div/div", "xpath:idRelative"],
+        ["xpath=//mat-select[2]/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "063702fe-f4fd-4d1f-8cc4-b63061cdb01f",
+      "comment": "Escolher 5 minutos por jogador",
+      "command": "click",
+      "target": "xpath=//mat-option[contains(., '5 minutes')]",
+      "targets": [
+        ["id=mat-option-serverApp47", "id"],
+        ["css=#mat-option-serverApp47", "css:finder"],
+        ["xpath=//mat-option[@id='mat-option-serverApp47']", "xpath:attributes"],
+        ["xpath=//div[@id='mat-select-serverApp4-panel']/mat-option[4]", "xpath:idRelative"],
+        ["xpath=//mat-option[4]", "xpath:position"],
+        ["xpath=//mat-option[contains(.,'5 minutes')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "047f05c1-4ee3-4e3d-b9a7-c73e18b22904",
+      "comment": "Abrir a lista \"Who plays first?\"",
+      "command": "click",
+      "target": "xpath=(//app-game-settings-dialog//*[starts-with(@id, 'mat-select-value')])[4]",
+      "targets": [
+        ["id=mat-select-value-serverApp5", "id"],
+        ["css=#mat-select-value-serverApp5", "css:finder"],
+        ["xpath=//div[@id='mat-select-value-serverApp5']", "xpath:attributes"],
+        ["xpath=//mat-select[@id='mat-select-serverApp5']/div/div", "xpath:idRelative"],
+        ["xpath=//mat-select[3]/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "3cc13a4b-5109-49d6-bd74-a1f8cdd318f9",
+      "comment": "Escolher início aleatório",
+      "command": "click",
+      "target": "xpath=//mat-option[contains(., 'Random')]",
+      "targets": [
+        ["css=#mat-option-serverApp37 > .mdc-list-item__primary-text", "css:finder"],
+        ["xpath=//mat-option[@id='mat-option-serverApp37']/span", "xpath:idRelative"],
+        ["xpath=//mat-option[2]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'I start first')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e9c1f650-ba80-4f28-9ce9-1b9ba0d9be4a",
+      "comment": "Guardar as definições",
+      "command": "click",
+      "target": "xpath=//button[contains(., 'Save settings')]",
+      "targets": [
+        ["css=.gap-1 > .front", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp2']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/footer/app-juicy-button/button/span[2]", "xpath:idRelative"],
+        ["xpath=//footer/app-juicy-button/button/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Save settings')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "13278cca-7f75-4f30-9da9-3626e326edd0",
+      "comment": "Recarregar a página para aplicar as definições",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "773f3131-4e11-4ed5-ac4e-085d85379f8e",
+      "comment": "Abrir as definições",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .mat-mdc-button-touch-target",
+      "targets": [
+        ["css=.cdk-focused > .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2e1a1b0b-6a6e-4d37-99f2-8c54adad7fbd",
+      "comment": "Verificar que o tempo por turno é 15 segundos",
+      "command": "assertText",
+      "target": "xpath=//div[contains(text(), 'Time per turn:')]",
+      "targets": [
+        ["css=.mat-mdc-select > .ng-star-inserted:nth-child(1)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp3']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div", "xpath:position"]
+      ],
+      "value": "Time per turn: 15 seconds"
+    }, {
+      "id": "d93dd58f-6bcc-4aad-99b3-dbae0759b520",
+      "comment": "Verificar que os minutos por jogador são 5",
+      "command": "assertText",
+      "target": "xpath=//div[contains(text(), 'Minutes per player:')]",
+      "targets": [
+        ["css=.mat-mdc-select > .ng-star-inserted:nth-child(2)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp3']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[2]", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div[2]", "xpath:position"]
+      ],
+      "value": "Minutes per player: 5 minutes"
+    }, {
+      "id": "d5c6cf50-a463-46be-bbbd-f5797b81e8df",
+      "comment": "Verificar que quem começa é aleatório",
+      "command": "assertText",
+      "target": "xpath=//div[contains(text(), 'Who plays first?')]",
+      "targets": [
+        ["css=.mat-mdc-select > div:nth-child(3)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp3']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[3]", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div[3]", "xpath:position"]
+      ],
+      "value": "Who plays first? Random"
+    }, {
+      "id": "0ac85320-afbe-499f-8a91-9e93bdad292f",
+      "comment": "Abrir opções personalizadas",
+      "command": "click",
+      "target": "xpath=//button[contains(., 'Custom options')]",
+      "targets": [
+        ["css=.btn-sm:nth-child(2)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp3']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[4]/button[2]", "xpath:idRelative"],
+        ["xpath=//button[2]", "xpath:position"],
+        ["xpath=//button[contains(.,'Custom options')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "8830a1a2-c59a-4381-b3dd-46f52ec65343",
+      "comment": "Abrir o controlo de tempo personalizado",
+      "command": "click",
+      "target": "xpath=//button[contains(., 'Custom time control')]",
+      "targets": [
+        ["css=.btn-outline-dark", "css:finder"],
+        ["xpath=(//button[@type='button'])[6]", "xpath:attributes"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp3']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[6]/button", "xpath:idRelative"],
+        ["xpath=//div[6]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Custom time control')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "31257333-7d41-4da3-83a0-4119015379ad",
+      "comment": "Escrever 25 segundos por turno",
+      "command": "executeScript",
+      "target": "const el = document.evaluate(\"(//app-game-settings-dialog//input)[1]\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue; el.focus(); el.value = '25'; el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); el.blur();",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "a6aa368d-df93-470f-bd3a-7a1f0824ec3a",
+      "comment": "Escrever 4 minutos por jogador",
+      "command": "executeScript",
+      "target": "const el = document.evaluate(\"(//app-game-settings-dialog//input)[2]\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue; el.focus(); el.value = '4'; el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); el.blur();",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "71356cce-3651-40f1-a727-2275946f13fb",
+      "comment": "Guardar as definições",
+      "command": "click",
+      "target": "xpath=//button[contains(., 'Save settings')]",
+      "targets": [
+        ["css=.gap-1 > .front", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp3']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/footer/app-juicy-button/button/span[2]", "xpath:idRelative"],
+        ["xpath=//footer/app-juicy-button/button/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Save settings')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "12e6810a-a1a8-48ec-bc6e-16562c96e5dc",
+      "comment": "Recarregar a página para aplicar as definições",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "a3b5f5d1-e96e-48a5-831e-dd0a0c3d987c",
+      "comment": "Abrir as definições",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .mat-mdc-button-touch-target",
+      "targets": [
+        ["css=.cdk-focused > .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "cabb8489-402b-4e74-8497-394035e3a41e",
+      "comment": "Verificar que o tempo por turno é 25 segundos",
+      "command": "assertText",
+      "target": "xpath=//div[contains(text(), 'Time per turn:')]",
+      "targets": [
+        ["css=.mat-mdc-select > .ng-star-inserted:nth-child(1)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp4']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div", "xpath:position"]
+      ],
+      "value": "Time per turn: 25 seconds"
+    }, {
+      "id": "f4f771a3-1c3f-4567-aaeb-e6b40358f9bf",
+      "comment": "Verificar que os minutos por jogador são 4",
+      "command": "assertText",
+      "target": "xpath=//div[contains(text(), 'Minutes per player:')]",
+      "targets": [
+        ["css=.mat-mdc-select > .ng-star-inserted:nth-child(2)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp4']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[2]", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div[2]", "xpath:position"]
+      ],
+      "value": "Minutes per player: 4 minutes"
+    }, {
+      "id": "f2a806e6-7cd9-4006-8261-2a64feb65b1b",
+      "comment": "Verificar que quem começa é aleatório",
+      "command": "assertText",
+      "target": "xpath=//div[contains(text(), 'Who plays first?')]",
+      "targets": [
+        ["css=.mat-mdc-select > div:nth-child(3)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp4']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[3]", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div[3]", "xpath:position"]
+      ],
+      "value": "Who plays first? Random"
+    }, {
+      "id": "2784fe75-06ba-4bf3-a1b3-613c72f45f02",
+      "comment": "Abrir as opções personalizadas",
+      "command": "click",
+      "target": "xpath=//button[contains(., 'Custom options')]",
+      "targets": [
+        ["css=.btn-sm:nth-child(2)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp4']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[4]/button[2]", "xpath:idRelative"],
+        ["xpath=//button[2]", "xpath:position"],
+        ["xpath=//button[contains(.,'Custom options')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "485f9e3b-461e-4779-920a-524658551811",
+      "comment": "Abrir a lista \"Time per turn\"",
+      "command": "click",
+      "target": "xpath=(//app-game-settings-dialog//*[starts-with(@id, 'mat-select-value')])[2]",
+      "targets": [
+        ["id=mat-select-value-serverApp11", "id"],
+        ["css=#mat-select-value-serverApp11", "css:finder"],
+        ["xpath=//div[@id='mat-select-value-serverApp11']", "xpath:attributes"],
+        ["xpath=//mat-select[@id='mat-select-serverApp11']/div/div", "xpath:idRelative"],
+        ["xpath=//section/div/div/mat-select/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "928d2ce4-f5e5-4b86-940c-27674f1bdca2",
+      "comment": "Repor 40 segundos por turno",
+      "command": "click",
+      "target": "xpath=//mat-option[contains(., '40 seconds')]",
+      "targets": [
+        ["id=mat-option-serverApp92", "id"],
+        ["css=#mat-option-serverApp92", "css:finder"],
+        ["xpath=//mat-option[@id='mat-option-serverApp92']", "xpath:attributes"],
+        ["xpath=//div[@id='mat-select-serverApp11-panel']/mat-option[4]", "xpath:idRelative"],
+        ["xpath=//mat-option[4]", "xpath:position"],
+        ["xpath=//mat-option[contains(.,'40 seconds')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "ecb25d99-e576-4810-9405-1bea263684a2",
+      "comment": "Abrir a lista \"Minutes per player\"",
+      "command": "click",
+      "target": "xpath=(//app-game-settings-dialog//*[starts-with(@id, 'mat-select-value')])[3]",
+      "targets": [
+        ["id=mat-select-value-serverApp12", "id"],
+        ["css=#mat-select-value-serverApp12", "css:finder"],
+        ["xpath=//div[@id='mat-select-value-serverApp12']", "xpath:attributes"],
+        ["xpath=//mat-select[@id='mat-select-serverApp12']/div/div", "xpath:idRelative"],
+        ["xpath=//mat-select[2]/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "6ecd3b5e-c2c7-4054-91e0-d36e35bd6f4e",
+      "comment": "Repor 3 minutos por jogador",
+      "command": "click",
+      "target": "xpath=//mat-option[contains(., '3 minutes')]",
+      "targets": [
+        ["id=mat-option-serverApp96", "id"],
+        ["css=#mat-option-serverApp96", "css:finder"],
+        ["xpath=//mat-option[@id='mat-option-serverApp96']", "xpath:attributes"],
+        ["xpath=//div[@id='mat-select-serverApp12-panel']/mat-option[3]", "xpath:idRelative"],
+        ["xpath=//mat-option[3]", "xpath:position"],
+        ["xpath=//mat-option[contains(.,'3 minutes')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "4bcfa084-c5e2-4ff1-b961-723c1e56dff2",
+      "comment": "Guardar as definições",
+      "command": "click",
+      "target": "xpath=//button[contains(., 'Save settings')]",
+      "targets": [
+        ["css=.gap-1 > .front", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp4']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/footer/app-juicy-button/button/span[2]", "xpath:idRelative"],
+        ["xpath=//footer/app-juicy-button/button/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Save settings')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "259ffc81-cb26-47a0-a303-7ab6bd3423c1",
+      "comment": "Recarregar a página para aplicar as definições",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "598c8164-ee5d-472d-9e81-7f4d7b2f7a2d",
+      "comment": "Abrir as definições",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .mat-mdc-button-touch-target",
+      "targets": [
+        ["css=.cdk-focused > .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "be3ffdac-e7d0-44f3-9ebb-1021e3306a5e",
+      "comment": "Verificar que o tempo por turno voltou a 40 segundos",
+      "command": "assertText",
+      "target": "xpath=//div[contains(text(), 'Time per turn:')]",
+      "targets": [
+        ["css=.mat-mdc-select > .ng-star-inserted:nth-child(1)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp5']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div", "xpath:position"]
+      ],
+      "value": "Time per turn: 40 seconds"
+    }, {
+      "id": "d4f3796d-ee98-4058-b0d3-afd7605f9dd2",
+      "comment": "Verificar que os minutos por jogador voltaram a 3",
+      "command": "assertText",
+      "target": "xpath=//div[contains(text(), 'Minutes per player:')]",
+      "targets": [
+        ["css=.mat-mdc-select > .ng-star-inserted:nth-child(2)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp5']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[2]", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div[2]", "xpath:position"]
+      ],
+      "value": "Minutes per player: 3 minutes"
+    }, {
+      "id": "9e93cb6d-a749-4f6a-80b7-748fe7213274",
+      "comment": "Verificar que quem começa continua aleatório",
+      "command": "assertText",
+      "target": "xpath=//div[contains(text(), 'Who plays first?')]",
+      "targets": [
+        ["css=.mat-mdc-select > div:nth-child(3)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp5']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[3]", "xpath:idRelative"],
+        ["xpath=//div/section/div/div/div[2]/div[3]", "xpath:position"]
+      ],
+      "value": "Who plays first? Random"
+    }, {
+      "id": "bd09cdaa-c72d-4752-8a32-18ca0f756bd6",
+      "comment": "Fechar as definições",
+      "command": "click",
+      "target": "css=.dialog-close .mat-mdc-button-touch-target",
+      "targets": [
+        ["css=.cdk-focused > .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/header/div/button/span[3]", "xpath:idRelative"],
+        ["xpath=//div/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "dbbc421d-d21c-44f6-bb53-1c778ce84bba",
+      "comment": "Iniciar partida contra o robot",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "e68b6ba1-4390-419b-b73d-eec4fd074cf4",
+      "comment": "Esperar que a partida ou o pedido de nickname apareça",
+      "command": "pause",
+      "target": "2000",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8dea15ce-f396-405b-9c84-b9ff0fad1b69",
+      "comment": "Verificar se o site pede um nickname",
+      "command": "storeXpathCount",
+      "target": "xpath=//input[@placeholder='Nickname']",
+      "targets": [],
+      "value": "nick"
+    }, {
+      "id": "1e7e7703-f36e-4455-8ea5-6637f595262f",
+      "comment": "Se o site pedir nickname",
+      "command": "if",
+      "target": "${nick} > 0",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8ec55553-ef2f-46ea-ae0c-51c77512145c",
+      "comment": "Escrever o nickname",
+      "command": "executeScript",
+      "target": "const el = document.evaluate(\"//input[@placeholder='Nickname']\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue; el.focus(); el.value = 'Tester98455'; el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); el.blur();",
+      "targets": [],
+      "value": "Tester98455"
+    }, {
+      "id": "25a26862-7bca-4861-9a60-c68bcf28abc2",
+      "comment": "Esperar que o site aceite o nickname",
+      "command": "waitForElementVisible",
+      "target": "xpath=//*[contains(text(), 'Nice choice')]",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "4fbbc718-bf66-439d-ac72-18c0c9c06048",
+      "comment": "Confirmar o nickname",
+      "command": "click",
+      "target": "xpath=//mat-dialog-container//button[contains(., 'Continue')]",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "715a75e1-3e41-461c-aa66-84ef09bd883d",
+      "comment": "Esperar que a partida comece",
+      "command": "pause",
+      "target": "2000",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8d0de24b-51a8-432b-b988-e5f9dfe1c7a4",
+      "comment": "Fim da condição",
+      "command": "end",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "1efb8b23-aa47-40a9-96a5-ce6c5dfa7258",
+      "comment": "Esperar que o adversário apareça",
+      "command": "waitForElementVisible",
+      "target": "css=.ng-star-inserted:nth-child(3) > .app-user-avatar img",
+      "targets": [],
+      "value": "30000"
+    }, {
+      "id": "35af74fb-18d3-4576-8fc5-476ca1a2347e",
+      "comment": "Verificar que o adversário é identificado como robô",
+      "command": "assertElementPresent",
+      "target": "css=.ng-star-inserted:nth-child(3) > .app-user-avatar img",
+      "targets": [
+        ["css=.ng-star-inserted:nth-child(3) > .app-user-avatar img", "css:finder"],
+        ["xpath=(//img[@alt='avatar image'])[3]", "xpath:img"],
+        ["xpath=//div[2]/app-user-avatar/div/div/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "84507894-930e-413f-974c-8318df4804db",
+      "comment": "Sair da partida voltando à página inicial",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8bc08f91-d030-4619-ad15-172ff74c0556",
+      "comment": "Dar tempo ao site para fechar a partida",
+      "command": "pause",
+      "target": "3000",
+      "targets": [],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "03b19f5b-2cdc-43ad-802f-abd447c25384",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": ["https://papergames.io/en/battleship"],
+  "plugins": []
+}
