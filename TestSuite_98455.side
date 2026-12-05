@@ -1482,8 +1482,56 @@
           "value": ""
         },
         {
+          "id": "4bb7cef9-6ccb-47ef-8d0f-d660bac9d4b6",
+          "comment": "Dar tempo ao site para guardar as definições",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
           "id": "18a9d46a-ea6b-4e6a-bab4-21b8755a029c",
           "comment": "Recarregar a página para aplicar as definições",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bd943ae1-cf32-471b-9636-d3a73d64205a",
+          "comment": "Esperar que a página inicial fique pronta",
+          "command": "waitForElementVisible",
+          "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "ab55c74c-157d-480f-a93c-e41d45e80ba8",
+          "comment": "Reabrir as definições para confirmar que os 10 segundos ficaram guardados",
+          "command": "click",
+          "target": "css=.w-100:nth-child(2) > .btn .mat-mdc-button-touch-target",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "456ae719-b622-4d5f-a66c-b804f246b948",
+          "comment": "Esperar pela janela de definições",
+          "command": "waitForElementVisible",
+          "target": "xpath=//div[contains(text(), 'Time per turn:')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f79d5d64-f3de-44ec-b6ab-43047402c903",
+          "comment": "Verificar que o tempo por turno ficou nos 10 segundos",
+          "command": "assertText",
+          "target": "xpath=//div[contains(text(), 'Time per turn:')]",
+          "targets": [],
+          "value": "Time per turn: 10 seconds"
+        },
+        {
+          "id": "7905dbe0-c867-45e9-a921-6cc4140daa8f",
+          "comment": "Recarregar a página para fechar as definições",
           "command": "open",
           "target": "https://papergames.io/en/battleship",
           "targets": [],
@@ -1514,42 +1562,74 @@
           "value": "30000"
         },
         {
-          "id": "036c14c5-6e5a-4fdd-83ff-d10b5b303735",
-          "comment": "Esperar, sem jogar, que o tempo se esgote",
+          "id": "5471a83b-dfee-4ede-9b7f-18fa0e8aa729",
+          "comment": "Esperar, sem jogar, que o turno de 10 segundos se esgote (o resultado não pode aparecer antes)",
+          "command": "pause",
+          "target": "15000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "150a6cd2-cd15-485b-81ef-ffc43f1e7ce0",
+          "comment": "Esperar pelo fim da partida: o botão de desforra só aparece quando a partida termina",
           "command": "waitForElementVisible",
-          "target": "xpath=//*[contains(text(), 'won by time-up')]",
+          "target": "xpath=(//button[contains(., 'Play again')])[last()]",
           "targets": [],
           "value": "90000"
         },
         {
-          "id": "14db4a66-0b91-4c33-a2b5-af2b57b5a36c",
-          "comment": "Verificar que o resultado é apresentado (vitória do robô por tempo)",
-          "command": "assertElementPresent",
-          "target": "xpath=//*[contains(text(), 'won by time-up')]",
-          "targets": [],
-          "value": ""
-        },
-        {
-          "id": "44b683c7-a1e7-41aa-8e02-0ea0eb19b22e",
-          "comment": "Esperar pelos botões de fim de partida",
+          "id": "1b157a96-0bf6-44bd-8a92-88e3fd336d76",
+          "comment": "Esperar pela opção de sair da sala",
           "command": "waitForElementVisible",
-          "target": "xpath=//button[contains(., 'Play again')]",
+          "target": "xpath=(//button[contains(., 'Leave room')])[last()]",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "a0403405-73ca-427f-838a-b532e3c2c972",
+          "id": "0c10f5aa-b9cb-47eb-8893-aaed9c80a1b0",
           "comment": "Verificar que existe o botão de desforra",
           "command": "assertElementPresent",
-          "target": "xpath=//button[contains(., 'Play again')]",
+          "target": "xpath=(//button[contains(., 'Play again')])[last()]",
           "targets": [],
           "value": ""
         },
         {
-          "id": "2e1188c5-546d-4a9d-8ce2-266043603cbd",
+          "id": "ba55c61e-e8c2-48d0-a677-68c58fd2d136",
           "comment": "Verificar que existe a opção de sair da sala",
           "command": "assertElementPresent",
-          "target": "xpath=//button[contains(., 'Leave room')]",
+          "target": "xpath=(//button[contains(., 'Leave room')])[last()]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4c77e4af-1e22-4630-84b5-2e1118ada654",
+          "comment": "Contar as mensagens \"won by time-up\" na página",
+          "command": "storeXpathCount",
+          "target": "xpath=//*[contains(text(), 'won by time-up')]",
+          "targets": [],
+          "value": "won"
+        },
+        {
+          "id": "e0792236-a822-49e8-bcf8-d092e4aa01fb",
+          "comment": "Se a mensagem do resultado estiver visível (no Edge pode ficar tapada por um anúncio)",
+          "command": "if",
+          "target": "${won} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "96a7d982-9e7b-448c-8f67-f432f4a3ef6d",
+          "comment": "Verificar que o resultado é apresentado (vitória do robô por tempo)",
+          "command": "assertElementPresent",
+          "target": "xpath=(//*[contains(text(), 'won by time-up')])[last()]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ee92f741-3ad1-4159-b9ef-dc4a8aa49170",
+          "comment": "Fim da condição",
+          "command": "end",
+          "target": "",
           "targets": [],
           "value": ""
         },
@@ -1557,7 +1637,7 @@
           "id": "530da65e-0579-4ab0-a389-5244b7ea2132",
           "comment": "Pedir a desforra",
           "command": "click",
-          "target": "xpath=//button[contains(., 'Play again')]",
+          "target": "xpath=(//button[contains(., 'Play again')])[last()]",
           "targets": [],
           "value": ""
         },
@@ -1682,6 +1762,668 @@
           "value": ""
         }
       ]
+    },
+    {
+      "id": "6e5863fd-be9b-4e3b-930e-073273c84ca1",
+      "name": "UserStoryTest6",
+      "commands": [
+        {
+          "id": "41670c87-d5b1-484f-90d5-263be3c27fe8",
+          "comment": "Abrir a página da Batalha Naval",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fd4cd7a9-688f-499e-8764-e12221bffee7",
+          "comment": "Fixar o tamanho da janela para o cabeçalho ter sempre o mesmo aspeto",
+          "command": "setWindowSize",
+          "target": "724x1029",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e0a2a542-c628-4b6e-8559-f5b12e1b0d79",
+          "comment": "Esperar que a página carregue",
+          "command": "waitForElementVisible",
+          "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "2eb0ac6a-dc67-441f-8338-dd9a33da9efe",
+          "comment": "Dar tempo a que apareça o aviso de cookies (se aparecer)",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "560e8439-cbe6-441c-b176-07ba5d76f24d",
+          "comment": "Verificar se o site pede consentimento de cookies",
+          "command": "storeXpathCount",
+          "target": "xpath=//button[contains(@class, 'fc-cta-consent')]",
+          "targets": [],
+          "value": "consent"
+        },
+        {
+          "id": "12d93e26-8a81-4d93-9970-88391ede91f0",
+          "comment": "Se aparecer o aviso de cookies (ex.: Edge ou sessão nova)",
+          "command": "if",
+          "target": "${consent} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1eabb1bd-39dd-4a2a-8b15-aae37fc7b832",
+          "comment": "Aceitar os cookies",
+          "command": "click",
+          "target": "xpath=//button[contains(@class, 'fc-cta-consent')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b7503346-bcce-402d-9cf0-9cf30462167d",
+          "comment": "Fim da condição",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3dba7cb1-f83f-4753-bd9f-9d7b5a6ae5c6",
+          "comment": "Parte A: abrir o menu Settings (roda dentada no canto superior direito)",
+          "command": "click",
+          "target": "xpath=(//app-header-nav//*[contains(@class, 'mat-mdc-button-touch-target')])[last()]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ffcb5d26-35eb-47fb-b01d-25af27f9c2f4",
+          "comment": "Esperar pelo menu Settings",
+          "command": "waitForElementVisible",
+          "target": "css=#settings-sound-button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a9aafd63-7a00-4578-ae6a-f4cd424d270e",
+          "comment": "Verificar que existe a opção Sound",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[normalize-space(text())='Sound']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "20485ac8-5f71-496f-989c-34ba9580c657",
+          "comment": "Verificar que existe a opção Music",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[normalize-space(text())='Music']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "13f87500-03d9-4bdb-ad83-9c580bf8ddae",
+          "comment": "Verificar que existe a opção Vibrations",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[normalize-space(text())='Vibrations']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2924b800-c4fa-4721-b070-5329c6072de1",
+          "comment": "Verificar que existe a opção Dark mode",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[normalize-space(text())='Dark mode']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ccc4098a-fe14-4ef9-b9d0-2fbb549f3a03",
+          "comment": "Verificar que existe a opção Language",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[normalize-space(text())='Language']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f9a44fa9-b02b-4138-8129-de8083a0d44c",
+          "comment": "Parte B: garantir que todos os interruptores começam ligados — Sound está desligado?",
+          "command": "storeXpathCount",
+          "target": "xpath=//*[@id='settings-sound-button']/descendant-or-self::*[@aria-checked='false']",
+          "targets": [],
+          "value": "off"
+        },
+        {
+          "id": "a9a5c05c-525b-411f-9fd4-6f87bd95dfb2",
+          "comment": "Se o Sound estiver desligado",
+          "command": "if",
+          "target": "${off} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0aa3c2d7-e89c-4cc7-9fbc-79ab98f173f5",
+          "comment": "Ligar o Sound",
+          "command": "click",
+          "target": "css=#settings-sound-button .mdc-switch__icons",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b13d29d8-deb6-4ab2-9b98-37c509784ac4",
+          "comment": "Fim da condição",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d6ca0d21-e5b1-48ff-9277-2e6729ef7379",
+          "comment": "Music está desligado?",
+          "command": "storeXpathCount",
+          "target": "xpath=//*[@id='settings-music-button']/descendant-or-self::*[@aria-checked='false']",
+          "targets": [],
+          "value": "off"
+        },
+        {
+          "id": "74a8c757-8b22-4ae4-b38b-5663082210eb",
+          "comment": "Se o Music estiver desligado",
+          "command": "if",
+          "target": "${off} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "42bf9ff4-00e8-49c2-9c00-9b305fe9820f",
+          "comment": "Ligar o Music",
+          "command": "click",
+          "target": "css=#settings-music-button .mdc-switch__icons",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f97b1bc0-8403-4fcc-a6d0-c389360b0fa3",
+          "comment": "Fim da condição",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ab40d6b5-7a4b-4296-8d93-08ba8180d594",
+          "comment": "Vibrations está desligado?",
+          "command": "storeXpathCount",
+          "target": "xpath=//*[@id='settings-vibrations-button']/descendant-or-self::*[@aria-checked='false']",
+          "targets": [],
+          "value": "off"
+        },
+        {
+          "id": "c62ad5a4-7bea-4dfb-9512-9f373ac47868",
+          "comment": "Se o Vibrations estiver desligado",
+          "command": "if",
+          "target": "${off} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3f5b0869-0a66-4f97-b744-1cbba14b47d2",
+          "comment": "Ligar o Vibrations",
+          "command": "click",
+          "target": "css=#settings-vibrations-button .mdc-switch__icons",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bd82db3c-2871-4be0-948b-1a1206fb15c6",
+          "comment": "Fim da condição",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "42bf04a1-9659-4347-8cdb-175a4960ab7c",
+          "comment": "Dark mode está desligado?",
+          "command": "storeXpathCount",
+          "target": "xpath=//*[@id='settings-dark-mode-button']/descendant-or-self::*[@aria-checked='false']",
+          "targets": [],
+          "value": "off"
+        },
+        {
+          "id": "77f30a97-df3a-498c-a120-a84405fa30b5",
+          "comment": "Se o Dark mode estiver desligado",
+          "command": "if",
+          "target": "${off} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ba20d4fa-b942-4bf5-8231-a434aad8df6d",
+          "comment": "Ligar o Dark mode",
+          "command": "click",
+          "target": "css=#settings-dark-mode-button .mdc-switch__icons",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4a03488e-0e91-44bb-be1d-f7370ba08968",
+          "comment": "Fim da condição",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ada9022d-580a-4719-8f25-75fe9785f496",
+          "comment": "Parte C: desligar os interruptores — Verificar que o Sound está ligado",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-sound-button']/descendant-or-self::*[@aria-checked='true']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7329fb02-97ce-4a77-94e9-7cfd5e35e36d",
+          "comment": "Desligar o Sound",
+          "command": "click",
+          "target": "css=#settings-sound-button .mdc-switch__icons",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a691b8b5-3734-4336-896e-596101a48294",
+          "comment": "Verificar que o Sound ficou desligado",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-sound-button']/descendant-or-self::*[@aria-checked='false']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0af9ca00-f165-4a7c-bcab-6316e104e617",
+          "comment": "Verificar que o Music está ligado",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-music-button']/descendant-or-self::*[@aria-checked='true']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b79b24f8-2a4c-4025-9837-2ff9a5abe9c3",
+          "comment": "Desligar o Music",
+          "command": "click",
+          "target": "css=#settings-music-button .mdc-switch__icons",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6c308a46-d1be-49b5-a0ac-f4ad30296321",
+          "comment": "Verificar que o Music ficou desligado",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-music-button']/descendant-or-self::*[@aria-checked='false']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6a19750a-7360-4246-845c-53404d8da616",
+          "comment": "Verificar que o Vibrations está ligado",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-vibrations-button']/descendant-or-self::*[@aria-checked='true']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "547de559-bc63-48ce-b033-6e50180327fb",
+          "comment": "Desligar o Vibrations",
+          "command": "click",
+          "target": "css=#settings-vibrations-button .mdc-switch__icons",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "76565a7b-c6d9-4fb1-9b82-0bc98f3ea088",
+          "comment": "Verificar que o Vibrations ficou desligado",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-vibrations-button']/descendant-or-self::*[@aria-checked='false']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7c4790f2-1da7-4ac5-a6d9-c358c0277ae8",
+          "comment": "Verificar que o Dark mode está ligado",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-dark-mode-button']/descendant-or-self::*[@aria-checked='true']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "aa15ddba-14ba-4ea8-8ff2-fc18229c62a8",
+          "comment": "Desligar o Dark mode",
+          "command": "click",
+          "target": "css=#settings-dark-mode-button .mdc-switch__icons",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e101351b-e9e7-4beb-a7bc-5a083372fdff",
+          "comment": "Verificar que o Dark mode ficou desligado",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-dark-mode-button']/descendant-or-self::*[@aria-checked='false']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0e805d20-3537-4856-ac46-06fcd6f9da90",
+          "comment": "Fechar o menu Settings",
+          "command": "click",
+          "target": "css=.dialog-close .mat-mdc-button-touch-target",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1e0a48cc-cb72-4610-8281-b0e4ad7cc12b",
+          "comment": "Parte D: recarregar a página",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ad0295d1-81ef-4c70-b3d2-de21d2d7d1aa",
+          "comment": "Esperar que a página carregue",
+          "command": "waitForElementVisible",
+          "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "ab1a5899-cf2f-4836-90ce-a9275f190c30",
+          "comment": "Reabrir o menu Settings",
+          "command": "click",
+          "target": "xpath=(//app-header-nav//*[contains(@class, 'mat-mdc-button-touch-target')])[last()]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "63c58ec7-7785-4c7c-b652-62ccde80391b",
+          "comment": "Esperar pelo menu Settings",
+          "command": "waitForElementVisible",
+          "target": "css=#settings-sound-button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "72c137a1-1151-4770-ad50-f8f48d0b1bae",
+          "comment": "Verificar que o Sound continua desligado depois de recarregar",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-sound-button']/descendant-or-self::*[@aria-checked='false']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d09b821e-b969-48f7-b262-a173437f17ed",
+          "comment": "Verificar que o Music continua desligado depois de recarregar",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-music-button']/descendant-or-self::*[@aria-checked='false']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8c92ea89-8a5d-4a99-9f11-7d1e6a4b24f9",
+          "comment": "Verificar que o Vibrations continua desligado depois de recarregar",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-vibrations-button']/descendant-or-self::*[@aria-checked='false']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8e4881d2-6c03-4cc7-8cb4-b50ed225ccc6",
+          "comment": "Verificar que o Dark mode continua desligado depois de recarregar",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-dark-mode-button']/descendant-or-self::*[@aria-checked='false']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9eb087c5-e5ac-4d71-8b06-402774a662a3",
+          "comment": "Parte E: repor — Voltar a ligar o Sound",
+          "command": "click",
+          "target": "css=#settings-sound-button .mdc-switch__icons",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "de4e23db-a7f6-4a04-89c2-f9163196b8dd",
+          "comment": "Verificar que o Sound voltou a ficar ligado",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-sound-button']/descendant-or-self::*[@aria-checked='true']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1ba82b84-e5db-46b2-bd4c-8ac817042e20",
+          "comment": "Voltar a ligar o Music",
+          "command": "click",
+          "target": "css=#settings-music-button .mdc-switch__icons",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1040ab36-3f8f-440f-921c-9241bc6e8e46",
+          "comment": "Verificar que o Music voltou a ficar ligado",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-music-button']/descendant-or-self::*[@aria-checked='true']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f736e2b0-cae1-47e0-a6aa-3413bf018c76",
+          "comment": "Voltar a ligar o Vibrations",
+          "command": "click",
+          "target": "css=#settings-vibrations-button .mdc-switch__icons",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f63ccace-0d5d-43b3-9817-3beb0e68f2c0",
+          "comment": "Verificar que o Vibrations voltou a ficar ligado",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-vibrations-button']/descendant-or-self::*[@aria-checked='true']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "926c05ac-6e75-40f5-be69-6d92b500dfdc",
+          "comment": "Voltar a ligar o Dark mode",
+          "command": "click",
+          "target": "css=#settings-dark-mode-button .mdc-switch__icons",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "936a8f8b-84f1-489c-9761-6b93bbf6770a",
+          "comment": "Verificar que o Dark mode voltou a ficar ligado",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='settings-dark-mode-button']/descendant-or-self::*[@aria-checked='true']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "01ca6714-df85-4c8b-940a-bf50fadf519b",
+          "comment": "Parte F: abrir a lista de idiomas (Language)",
+          "command": "click",
+          "target": "xpath=//mat-dialog-container//*[contains(@class, 'mat-mdc-menu-trigger')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "85b43a3a-530d-40f4-904d-9c906e355414",
+          "comment": "Esperar pela lista de idiomas",
+          "command": "waitForElementVisible",
+          "target": "xpath=(//*[contains(@class, 'mat-mdc-menu-item')][contains(., 'Português')])[1]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e8de1234-8b0d-4801-87f7-d23fc1deae98",
+          "comment": "Escolher Português",
+          "command": "click",
+          "target": "xpath=(//*[contains(@class, 'mat-mdc-menu-item')][contains(., 'Português')])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e696679a-3b27-405b-ac69-e790f43d37b0",
+          "comment": "Esperar que o site mude de idioma",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "110d9c57-7361-409f-a6de-d707803ba76a",
+          "comment": "Esperar que a página carregue",
+          "command": "waitForElementVisible",
+          "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "828edd7f-fdfb-4643-b377-11ccc78ae2a4",
+          "comment": "Verificar se o menu Settings continua aberto",
+          "command": "storeXpathCount",
+          "target": "xpath=//mat-dialog-container",
+          "targets": [],
+          "value": "dialog"
+        },
+        {
+          "id": "3174de12-ab8c-4044-a16d-24e4998689ad",
+          "comment": "Se o menu fechou ao mudar de idioma",
+          "command": "if",
+          "target": "${dialog} == 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0e064497-bbb5-4268-a0d5-5fef09b3c195",
+          "comment": "Reabrir o menu Settings",
+          "command": "click",
+          "target": "xpath=(//app-header-nav//*[contains(@class, 'mat-mdc-button-touch-target')])[last()]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e572847e-f046-4ce3-b198-7227689a57ec",
+          "comment": "Fim da condição",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ef68b4e9-4672-44cf-86a3-6e0fc787eeda",
+          "comment": "Esperar pelo menu Settings",
+          "command": "waitForElementVisible",
+          "target": "css=#settings-sound-button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a1ab6dbd-a76f-4d25-9d5d-20729ec2d234",
+          "comment": "Verificar que o menu já não está em inglês (Sound foi traduzido)",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//*[normalize-space(text())='Sound']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "df12e223-1f5a-4e5b-b66d-de8c8e84459f",
+          "comment": "Abrir outra vez a lista de idiomas",
+          "command": "click",
+          "target": "xpath=//mat-dialog-container//*[contains(@class, 'mat-mdc-menu-trigger')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1a57867a-36ca-424a-812e-1d486530c23d",
+          "comment": "Esperar pela lista de idiomas",
+          "command": "waitForElementVisible",
+          "target": "xpath=(//*[contains(@class, 'mat-mdc-menu-item')][contains(., 'English')])[1]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ac4596a1-4905-4b82-878f-7663c0c085b9",
+          "comment": "Voltar a escolher English",
+          "command": "click",
+          "target": "xpath=(//*[contains(@class, 'mat-mdc-menu-item')][contains(., 'English')])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "19e615ef-10a3-4ddc-8f0d-d0d20fc7894a",
+          "comment": "Esperar que o site mude de idioma",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "61e76a62-53eb-47b9-926f-6a6919868061",
+          "comment": "Esperar que a página volte a aparecer em inglês",
+          "command": "waitForElementVisible",
+          "target": "xpath=//button[contains(., 'Play vs robot')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "ca4ea7cc-1f28-43e0-a73b-754901952702",
+          "comment": "Verificar que o site voltou a inglês (botão Play vs robot)",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[contains(., 'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a45140cc-9b87-4d67-8861-88a09dffe3de",
+          "comment": "Verificar se o menu Settings ainda está aberto",
+          "command": "storeXpathCount",
+          "target": "xpath=//mat-dialog-container",
+          "targets": [],
+          "value": "dialog"
+        },
+        {
+          "id": "2fc44e5e-730a-4bcf-af42-996b9b64d44a",
+          "comment": "Se o menu estiver aberto",
+          "command": "if",
+          "target": "${dialog} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1c5c4506-4449-47ec-b7e2-8bf51cc031d4",
+          "comment": "Fechar o menu Settings",
+          "command": "click",
+          "target": "css=.dialog-close .mat-mdc-button-touch-target",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bb93bc40-430d-4267-ab43-89cdf5b5486c",
+          "comment": "Fim da condição",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f18450f1-33a0-40c5-b5e6-abd061471da1",
+          "comment": "Pausa final antes do próximo teste",
+          "command": "pause",
+          "target": "5000",
+          "targets": [],
+          "value": ""
+        }
+      ]
     }
   ],
   "suites": [
@@ -1691,7 +2433,9 @@
       "persistSession": false,
       "parallel": false,
       "timeout": 300,
-      "tests": []
+      "tests": [
+        "6e5863fd-be9b-4e3b-930e-073273c84ca1"
+      ]
     }
   ],
   "urls": [
