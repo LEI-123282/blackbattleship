@@ -69,11 +69,15 @@ Product Backlog estruturado em *User Stories* Scrum numeradas, elaborado a parti
 - [ ] Opção de abortar partida (*Abort game*) e botão de desforra respeitando as regras de intervalo em torneios.
 
 ### US-06 — Controlos de acessibilidade, som e feedback visual
-> **Enquanto** utilizador com ou sem necessidades especiais, **quero** navegar e jogar através de atalhos de teclado, efeitos sonoros, música e animações responsivas, **para que** a experiência seja inclusiva e envolvente em qualquer dispositivo.
+> **Enquanto** utilizador com ou sem necessidades especiais, **quero** ativar ou desativar o som, a música, a vibração e o modo escuro, e escolher o idioma no menu de definições do jogo, **para que** a experiência seja inclusiva e adaptada às minhas preferências em qualquer dispositivo.
 
-- [ ] Suporte a atalhos de teclado.
-- [ ] Controlos de ativação/desativação de som, música e tema nas definições.
-- [ ] Resposta háptica nos dispositivos móveis compatíveis.
+- [ ] Acesso ao menu *Settings* através da roda dentada no canto superior direito da página.
+- [ ] Ativação/desativação dos efeitos sonoros (*Sound*).
+- [ ] Ativação/desativação da música (*Music*).
+- [ ] Ativação/desativação da resposta háptica nos dispositivos móveis compatíveis (*Vibrations*).
+- [ ] Alternância entre tema escuro e tema claro (*Dark mode*).
+- [ ] Escolha do idioma da interface (*Language*).
+- [ ] As preferências escolhidas mantêm-se depois de recarregar a página.
 
 ---
 
