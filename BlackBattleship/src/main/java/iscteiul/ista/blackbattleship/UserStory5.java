@@ -3,6 +3,7 @@ package iscteiul.ista.blackbattleship;
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -23,11 +24,15 @@ import java.time.Duration;
  * Decisões de desenho resultantes da gravação no Selenium IDE:
  * </p>
  * <ul>
+ *   <li>O aviso de cookies aparece em sessões novas e tapa a página, por isso é aceite
+ *       sempre que existir.</li>
  *   <li>Antes de iniciar uma partida espera-se alguns segundos, porque o site ignora o
  *       clique em "Play vs robot" enquanto não termina a ligação ao servidor; se a partida
  *       não começar, a página é recarregada e faz-se uma segunda tentativa.</li>
- *   <li>Depois de guardar as definições a página é recarregada, porque as janelas
- *       fechadas podem permanecer no HTML.</li>
+ *   <li>A partida curta usa 10 segundos por turno e 1 minuto por jogador, para terminar
+ *       depressa mesmo que o site não aplique o tempo por turno.</li>
+ *   <li>O fim da partida é detetado pelo botão "Play again!", que aparece sempre; a
+ *       mensagem "won by time-up" pode ficar tapada por um anúncio.</li>
  *   <li>Na desforra usa-se o último botão "Abort game" da página (o da partida nova).</li>
  *   <li>Cada elemento é destacado a vermelho antes de ser usado, para a execução ser
  *       fácil de acompanhar (por exemplo, no vídeo).</li>
@@ -41,6 +46,7 @@ public class UserStory5 {
     public static final String URL = "https://papergames.io/en/battleship";
 
     private static final Duration TIMEOUT = Duration.ofSeconds(30);
+    private static final Duration GAME_END_TIMEOUT = Duration.ofSeconds(200);
     private static final long HUMAN_PAUSE_MS = 800;
     private static final long SITE_READY_PAUSE_MS = 5000;
 
@@ -58,13 +64,17 @@ public class UserStory5 {
     private static final By TIME_PER_TURN_SUMMARY =
             By.xpath("//div[contains(text(), 'Time per turn:')]");
 
+    /** Linha "Minutes per player: …" do resumo das definições. */
+    private static final By MINUTES_PER_PLAYER_SUMMARY =
+            By.xpath("//div[contains(text(), 'Minutes per player:')]");
+
     /** Botão "Custom options". */
     private static final By CUSTOM_OPTIONS_BUTTON =
             By.xpath("//button[contains(., 'Custom options')]");
 
-    /** Lista "Time per turn" (2.ª lista da janela; a 1.ª é a escolha do jogo). */
-    private static final By TIME_PER_TURN_LIST =
-            By.xpath("(//app-game-settings-dialog//*[starts-with(@id, 'mat-select-value')])[2]");
+    /** Botão "Custom time control". */
+    private static final By CUSTOM_TIME_CONTROL_BUTTON =
+            By.xpath("//button[contains(., 'Custom time control')]");
 
     /** Botão "Save settings". */
     private static final By SAVE_SETTINGS_BUTTON =
@@ -102,6 +112,14 @@ public class UserStory5 {
     private static final By NICKNAME_CONTINUE_BUTTON =
             By.xpath("//mat-dialog-container//button[contains(., 'Continue')]");
 
+    /**
+     * Botão que aceita o aviso de cookies. O site mostra dois avisos diferentes:
+     * "Consent" (Google) e "We value your privacy" (botão "AGREE").
+     */
+    private static final By COOKIE_CONSENT_BUTTON = By.xpath(
+            "//button[contains(@class, 'fc-cta-consent')"
+            + " or translate(normalize-space(.), 'agre', 'AGRE') = 'AGREE']");
+
     // -------------------------------------------------------------------- estado
 
     private final WebDriver driver;
@@ -119,11 +137,15 @@ public class UserStory5 {
 
     // ------------------------------------------------------------- navegação
 
-    /** Abre a página da Batalha Naval e espera pelo botão "Play vs robot". */
+    /**
+     * Abre a página da Batalha Naval, espera pelo botão "Play vs robot" e aceita o
+     * aviso de cookies se aparecer.
+     */
     public void open() {
         driver.get(URL);
         wait.until(ExpectedConditions.visibilityOfElementLocated(PLAY_VS_ROBOT_BUTTON));
-        pause();
+        sleep(3000);
+        acceptCookiesIfAsked();
     }
 
     /**
@@ -143,19 +165,28 @@ public class UserStory5 {
     // ---------------------------------------------------------- definições
 
     /**
-     * Define o tempo por turno através das opções personalizadas e recarrega a página.
+     * Prepara uma partida curta: 10 segundos por turno e 1 minuto por jogador
+     * (através do "Custom time control"). Guarda, recarrega a página e confirma que
+     * as definições ficaram guardadas.
      *
-     * @param option texto da opção, por exemplo {@code "10 seconds"}
+     * @return {@code true} se o resumo mostrar 10 segundos por turno e 1 minuto por jogador
      */
-    public void setTimePerTurn(String option) {
+    public boolean setShortGame() {
         click(ROBOT_SETTINGS_BUTTON);
         visible(TIME_PER_TURN_SUMMARY);
         click(CUSTOM_OPTIONS_BUTTON);
-        click(TIME_PER_TURN_LIST);
-        click(By.xpath("//mat-option[contains(., '" + option + "')]"));
+        click(CUSTOM_TIME_CONTROL_BUTTON);
+        typeIntoSettingsInput(1, "10");
+        typeIntoSettingsInput(2, "1");
         click(SAVE_SETTINGS_BUTTON);
-        pause();
+        sleep(2000); // dar tempo ao site para guardar as definições
         open();
+
+        click(ROBOT_SETTINGS_BUTTON);
+        String turn = visible(TIME_PER_TURN_SUMMARY).getText();
+        String minutes = visible(MINUTES_PER_PLAYER_SUMMARY).getText();
+        open(); // fecha as definições
+        return turn.contains("10 seconds") && minutes.contains("1 minute");
     }
 
     // ----------------------------------------------------------------- partida
@@ -170,6 +201,7 @@ public class UserStory5 {
     public boolean startGameVsRobot(String nickname) {
         for (int attempt = 1; attempt <= 2; attempt++) {
             sleep(SITE_READY_PAUSE_MS);
+            acceptCookiesIfAsked();
             click(PLAY_VS_ROBOT_BUTTON);
             enterNicknameIfAsked(nickname);
             if (isAbortGameAvailable()) {
@@ -181,14 +213,13 @@ public class UserStory5 {
     }
 
     /**
-     * Verifica se o botão "Abort game" (o mais recente) está visível, esperando até 15 segundos.
+     * Verifica se o botão "Abort game" (o mais recente) está visível, esperando até 30 segundos.
      *
      * @return {@code true} se for possível abortar a partida
      */
     public boolean isAbortGameAvailable() {
         try {
-            new WebDriverWait(driver, Duration.ofSeconds(15)).until(d -> lastVisible(ABORT_GAME_BUTTON) != null);
-            highlight(lastVisible(ABORT_GAME_BUTTON));
+            highlight(visible(ABORT_GAME_BUTTON));
             return true;
         } catch (TimeoutException e) {
             return false;
@@ -202,19 +233,48 @@ public class UserStory5 {
     }
 
     /**
-     * Espera, sem jogar, que o tempo do turno se esgote.
-     *
-     * @return {@code true} se aparecer a mensagem "won by time-up"
+     * Sai da partida atual sem depender do estado em que ela está: se o botão
+     * "Abort game" ainda existir, aborta e confirma; caso contrário (por exemplo, se o
+     * robot já jogou e o botão mudou), limita-se a voltar à página inicial.
      */
-    public boolean waitForTimeUpResult() {
+    public void leaveGame() {
+        WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(5));
         try {
-            new WebDriverWait(driver, Duration.ofSeconds(90))
-                    .until(ExpectedConditions.visibilityOfElementLocated(WON_BY_TIME_UP));
-            highlight(lastVisible(WON_BY_TIME_UP));
+            WebElement abort = shortWait.until(d -> lastVisible(ABORT_GAME_BUTTON));
+            clickElement(abort);
+            clickElement(shortWait.until(d -> lastVisible(CONFIRM_BUTTON)));
+        } catch (TimeoutException | StaleElementReferenceException e) {
+            // não foi possível abortar: basta sair da sala
+        }
+        open();
+    }
+
+    /**
+     * Espera, sem jogar, que a partida termine (no máximo 200 segundos).
+     * O fim é detetado pelo botão "Play again!", que só aparece quando a partida acaba.
+     *
+     * @return {@code true} se a partida terminou
+     */
+    public boolean waitForGameEnd() {
+        sleep(15000); // com 10 segundos por turno, o resultado não pode aparecer antes
+        try {
+            new WebDriverWait(driver, GAME_END_TIMEOUT).until(d -> lastVisible(PLAY_AGAIN_BUTTON) != null);
             return true;
         } catch (TimeoutException e) {
             return false;
         }
+    }
+
+    /**
+     * Indica se a mensagem "won by time-up" está na página. Pode não estar, porque
+     * o site às vezes mostra um anúncio no lugar dela.
+     *
+     * @return {@code true} se a mensagem existir
+     */
+    public boolean isTimeUpMessageShown() {
+        WebElement message = lastVisible(WON_BY_TIME_UP);
+        highlight(message);
+        return message != null;
     }
 
     /**
@@ -243,6 +303,24 @@ public class UserStory5 {
     // ------------------------------------------------------------ auxiliares
 
     /**
+     * Escreve um valor numa caixa de texto do "Custom time control".
+     *
+     * @param index posição da caixa (1 = segundos por turno, 2 = minutos por jogador)
+     * @param value valor a escrever
+     */
+    private void typeIntoSettingsInput(int index, String value) {
+        WebElement input = visible(By.xpath("(//app-game-settings-dialog//input)[" + index + "]"));
+        highlight(input);
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].focus(); arguments[0].value = arguments[1];"
+                        + "arguments[0].dispatchEvent(new Event('input', {bubbles: true}));"
+                        + "arguments[0].dispatchEvent(new Event('change', {bubbles: true}));"
+                        + "arguments[0].blur();",
+                input, value);
+        pause();
+    }
+
+    /**
      * Preenche o nickname se a janela "Who are you?" aparecer em 5 segundos.
      *
      * @param nickname nickname a escrever
@@ -256,19 +334,33 @@ public class UserStory5 {
         }
         pause();
         highlight(input);
-        try {
-            wait.until(ExpectedConditions.elementToBeClickable(input)).click();
-            input.sendKeys(nickname);
-        } catch (RuntimeException e) {
-            ((JavascriptExecutor) driver).executeScript(
-                    "arguments[0].focus(); arguments[0].value = arguments[1];"
-                            + "arguments[0].dispatchEvent(new Event('input', {bubbles: true}));"
-                            + "arguments[0].dispatchEvent(new Event('change', {bubbles: true}));",
-                    input, nickname);
-        }
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].focus(); arguments[0].value = arguments[1];"
+                        + "arguments[0].dispatchEvent(new Event('input', {bubbles: true}));"
+                        + "arguments[0].dispatchEvent(new Event('change', {bubbles: true}));",
+                input, nickname);
         visible(NICKNAME_ACCEPTED);
         click(NICKNAME_CONTINUE_BUTTON);
         sleep(3000); // a página muda para a sala da partida
+    }
+
+    /**
+     * Aceita o aviso de cookies, se aparecer. O aviso pode ser redesenhado pelo site
+     * enquanto está a ser clicado, por isso tenta-se até três vezes.
+     */
+    private void acceptCookiesIfAsked() {
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            WebElement consent = lastVisible(COOKIE_CONSENT_BUTTON);
+            if (consent == null) {
+                return;
+            }
+            try {
+                clickElement(consent);
+            } catch (StaleElementReferenceException e) {
+                // o aviso foi redesenhado entretanto: volta a procurá-lo
+            }
+            sleep(500);
+        }
     }
 
     /**
@@ -287,12 +379,32 @@ public class UserStory5 {
     }
 
     /**
-     * Espera que o elemento visível mais recente fique clicável, destaca-o e clica.
+     * Clica no elemento visível mais recente, voltando a procurá-lo se a página o tiver
+     * redesenhado entretanto ({@link StaleElementReferenceException}).
      *
      * @param locator localizador do elemento
      */
     private void click(By locator) {
-        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(visible(locator)));
+        for (int attempt = 1; ; attempt++) {
+            acceptCookiesIfAsked(); // o aviso pode aparecer a qualquer momento e tapar a página
+            try {
+                clickElement(wait.until(ExpectedConditions.elementToBeClickable(visible(locator))));
+                return;
+            } catch (StaleElementReferenceException e) {
+                if (attempt == 3) {
+                    throw e;
+                }
+                sleep(500);
+            }
+        }
+    }
+
+    /**
+     * Destaca um elemento e clica nele; se outro elemento estiver por cima, clica por JavaScript.
+     *
+     * @param element elemento a clicar
+     */
+    private void clickElement(WebElement element) {
         highlight(element);
         try {
             element.click();

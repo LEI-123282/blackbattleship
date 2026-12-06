@@ -1,6 +1,5 @@
 package iscteiul.ista.blackbattleship;
 
-import iscteiul.ista.blackbattleship.UserStory6.Setting;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -58,7 +57,7 @@ public class UserStory6Test {
     @Order(1)
     @DisplayName("O menu Settings mostra Sound, Music, Vibrations, Dark mode e Language")
     void settingsMenuShowsAllOptions() {
-        for (Setting setting : Setting.values()) {
+        for (UserStory6.Setting setting : UserStory6.Setting.values()) {
             assertTrue(page.isOptionVisible(setting.label()), "Devia existir a opção " + setting.label());
         }
         assertTrue(page.isOptionVisible("Language"), "Devia existir a opção Language");
@@ -71,7 +70,7 @@ public class UserStory6Test {
     void switchesCanBeTurnedOffAndOn() {
         page.setAll(true);
 
-        for (Setting setting : Setting.values()) {
+        for (UserStory6.Setting setting : UserStory6.Setting.values()) {
             assertTrue(page.isOn(setting), setting.label() + " devia começar ligado");
             page.toggle(setting);
             assertFalse(page.isOn(setting), setting.label() + " devia ficar desligado");
@@ -92,12 +91,12 @@ public class UserStory6Test {
         page.open();
         page.openSettings();
 
-        for (Setting setting : Setting.values()) {
+        for (UserStory6.Setting setting : UserStory6.Setting.values()) {
             assertFalse(page.isOn(setting), setting.label() + " devia continuar desligado depois de recarregar");
         }
 
         page.setAll(true);
-        for (Setting setting : Setting.values()) {
+        for (UserStory6.Setting setting : UserStory6.Setting.values()) {
             assertTrue(page.isOn(setting), setting.label() + " devia voltar a ficar ligado");
         }
     }

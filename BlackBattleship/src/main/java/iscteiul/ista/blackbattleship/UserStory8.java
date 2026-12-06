@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -26,13 +27,18 @@ import java.util.List;
  * Decisões de desenho resultantes da gravação no Selenium IDE:
  * </p>
  * <ul>
- *   <li>Depois de cada <i>Save settings</i> a página é recarregada, porque as janelas
- *       de definições fechadas podem permanecer no HTML e as verificações leriam
- *       uma janela antiga.</li>
+ *   <li>Depois de cada <i>Save settings</i> espera-se que a janela feche e não se
+ *       recarrega a página: num browser novo, sem conta, o site pode perder as
+ *       definições ao recarregar e o teste leria os valores de origem.</li>
+ *   <li>As listas e caixas de texto são procuradas apenas dentro da janela de
+ *       definições visível, para nunca se usar uma janela antiga que ainda esteja no HTML.</li>
  *   <li>Os elementos do resumo são procurados pelo seu texto e, havendo vários,
  *       usa-se o último visível (a janela mais recente).</li>
  *   <li>Se o site pedir um nickname ao iniciar a partida, este é preenchido
  *       automaticamente.</li>
+ *   <li>O aviso de cookies aparece em sessões novas e pode surgir a qualquer momento,
+ *       por isso é aceite antes de cada clique.</li>
+ *   <li>Se um elemento não aparecer, o erro indica qual foi, para facilitar a correção.</li>
  *   <li>Cada elemento é destacado a vermelho antes de ser usado, para que a
  *       execução seja fácil de acompanhar (por exemplo, no vídeo).</li>
  * </ul>
@@ -92,25 +98,30 @@ public class UserStory8 {
     private static final By CLOSE_SETTINGS_BUTTON =
             By.cssSelector(".dialog-close .mat-mdc-button-touch-target");
 
-    /** Lista "Time per turn" (2.ª lista da janela; a 1.ª é a escolha do jogo). */
-    private static final By TIME_PER_TURN_LIST =
-            By.xpath("(//app-game-settings-dialog//*[starts-with(@id, 'mat-select-value')])[2]");
+    /** Janela de definições da partida. */
+    private static final By SETTINGS_DIALOG = By.tagName("app-game-settings-dialog");
 
-    /** Lista "Minutes per player" (3.ª lista da janela). */
-    private static final By MINUTES_PER_PLAYER_LIST =
-            By.xpath("(//app-game-settings-dialog//*[starts-with(@id, 'mat-select-value')])[3]");
+    /** Listas da janela de definições (procuradas dentro da janela visível). */
+    private static final By DIALOG_LISTS =
+            By.xpath(".//*[starts-with(@id, 'mat-select-value')]");
 
-    /** Lista "Who plays first?" (4.ª lista da janela). */
-    private static final By WHO_PLAYS_FIRST_LIST =
-            By.xpath("(//app-game-settings-dialog//*[starts-with(@id, 'mat-select-value')])[4]");
+    /** Caixas de texto da janela de definições (procuradas dentro da janela visível). */
+    private static final By DIALOG_INPUTS = By.xpath(".//input");
 
-    /** Caixa de texto dos segundos por turno (modo "Custom time control"). */
-    private static final By CUSTOM_SECONDS_INPUT =
-            By.xpath("(//app-game-settings-dialog//input)[1]");
+    /** Posição da lista "Time per turn" (a 1.ª lista é a escolha do jogo). */
+    private static final int TIME_PER_TURN_LIST = 2;
 
-    /** Caixa de texto dos minutos por jogador (modo "Custom time control"). */
-    private static final By CUSTOM_MINUTES_INPUT =
-            By.xpath("(//app-game-settings-dialog//input)[2]");
+    /** Posição da lista "Minutes per player". */
+    private static final int MINUTES_PER_PLAYER_LIST = 3;
+
+    /** Posição da lista "Who plays first?". */
+    private static final int WHO_PLAYS_FIRST_LIST = 4;
+
+    /** Posição da caixa dos segundos por turno (modo "Custom time control"). */
+    private static final int CUSTOM_SECONDS_INPUT = 1;
+
+    /** Posição da caixa dos minutos por jogador (modo "Custom time control"). */
+    private static final int CUSTOM_MINUTES_INPUT = 2;
 
     /** Caixa de texto do nickname (janela "Who are you?"). */
     private static final By NICKNAME_INPUT =
@@ -131,6 +142,14 @@ public class UserStory8 {
     /** Botão "Abort game", que só existe quando a partida já começou. */
     private static final By ABORT_GAME_BUTTON =
             By.xpath("//button[contains(., 'Abort game')]");
+
+    /**
+     * Botão que aceita o aviso de cookies. O site mostra dois avisos diferentes:
+     * "Consent" (Google) e "We value your privacy" (botão "AGREE").
+     */
+    private static final By COOKIE_CONSENT_BUTTON = By.xpath(
+            "//button[contains(@class, 'fc-cta-consent')"
+            + " or translate(normalize-space(.), 'agre', 'AGRE') = 'AGREE']");
 
     /** Tempo para o site terminar a ligação ao servidor antes de aceitar novas partidas. */
     private static final long SITE_READY_PAUSE_MS = 5000;
@@ -156,7 +175,8 @@ public class UserStory8 {
     public void open() {
         driver.get(URL);
         wait.until(ExpectedConditions.presenceOfElementLocated(PLAY_VS_ROBOT_BUTTON));
-        pause();
+        sleep(3000);
+        acceptCookiesIfAsked();
     }
 
     /** Recarrega a página, para aplicar as definições guardadas e limpar janelas antigas. */
@@ -218,7 +238,7 @@ public class UserStory8 {
     /** Abre as opções personalizadas (botão "Custom options"). */
     public void openCustomOptions() {
         click(CUSTOM_OPTIONS_BUTTON);
-        visible(TIME_PER_TURN_LIST);
+        inDialog(DIALOG_LISTS, TIME_PER_TURN_LIST);
     }
 
     /**
@@ -251,7 +271,7 @@ public class UserStory8 {
     /** Muda para o controlo de tempo personalizado (botão "Custom time control"). */
     public void openCustomTimeControl() {
         click(CUSTOM_TIME_CONTROL_BUTTON);
-        visible(CUSTOM_SECONDS_INPUT);
+        inDialog(DIALOG_INPUTS, CUSTOM_SECONDS_INPUT);
     }
 
     /**
@@ -273,13 +293,18 @@ public class UserStory8 {
     }
 
     /**
-     * Guarda as definições e recarrega a página.
-     * O recarregamento garante que a próxima leitura do resumo é feita numa janela nova.
+     * Guarda as definições e espera que a janela feche.
+     * A página não é recarregada: num browser novo, sem conta, o site pode perder
+     * as definições ao recarregar. A próxima leitura é feita numa janela nova.
      */
     public void saveSettings() {
         click(SAVE_SETTINGS_BUTTON);
-        pause();
-        reload();
+        try {
+            wait.until(d -> visibleDialog(d) == null);
+        } catch (TimeoutException e) {
+            throw new TimeoutException("A janela de definições não fechou depois de 'Save settings'", e);
+        }
+        sleep(1500); // deixar terminar a animação de fecho e o site guardar as definições
     }
 
     /** Fecha a janela de definições sem guardar alterações. */
@@ -378,23 +403,26 @@ public class UserStory8 {
     /**
      * Abre uma lista e escolhe a opção com o texto indicado.
      *
-     * @param list   localizador da lista
+     * @param list   posição da lista na janela (1 = primeira)
      * @param option texto da opção
      */
-    private void chooseFromList(By list, String option) {
-        click(list);
-        click(By.xpath("//mat-option[contains(., '" + option + "')]"));
+    private void chooseFromList(int list, String option) {
+        acceptCookiesIfAsked();
+        clickElement(inDialog(DIALOG_LISTS, list));
+        click(By.xpath("//mat-option[contains(normalize-space(.), '" + option + "')]"));
+        sleep(500); // deixar fechar a lista de opções
     }
 
     /**
      * Apaga o conteúdo de uma caixa de texto e escreve um novo valor,
      * terminando com Tab para o site registar a alteração.
      *
-     * @param locator localizador da caixa
-     * @param value   valor a escrever
+     * @param position posição da caixa na janela (1 = primeira)
+     * @param value    valor a escrever
      */
-    private void typeInto(By locator, String value) {
-        WebElement input = visible(locator);
+    private void typeInto(int position, String value) {
+        acceptCookiesIfAsked();
+        WebElement input = inDialog(DIALOG_INPUTS, position);
         highlight(input);
         input.click();
         for (int i = 0; i < 4; i++) {
@@ -424,7 +452,26 @@ public class UserStory8 {
      * @param locator localizador do elemento
      */
     private void click(By locator) {
-        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(visible(locator)));
+        for (int attempt = 1; ; attempt++) {
+            acceptCookiesIfAsked(); // o aviso pode aparecer a qualquer momento e tapar a página
+            try {
+                clickElement(wait.until(ExpectedConditions.elementToBeClickable(visible(locator))));
+                return;
+            } catch (StaleElementReferenceException e) {
+                if (attempt == 3) {
+                    throw e;
+                }
+                sleep(500); // a página redesenhou o elemento: procurá-lo outra vez
+            }
+        }
+    }
+
+    /**
+     * Destaca um elemento e clica nele; se outro elemento estiver por cima, clica por JavaScript.
+     *
+     * @param element elemento a clicar
+     */
+    private void clickElement(WebElement element) {
         highlight(element);
         try {
             element.click();
@@ -435,6 +482,34 @@ public class UserStory8 {
     }
 
     /**
+     * Aceita o aviso de cookies, se aparecer. O aviso pode ser redesenhado pelo site
+     * enquanto está a ser clicado, por isso tenta-se até três vezes.
+     */
+    private void acceptCookiesIfAsked() {
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            WebElement consent = null;
+            for (WebElement e : driver.findElements(COOKIE_CONSENT_BUTTON)) {
+                try {
+                    if (e.isDisplayed()) {
+                        consent = e;
+                    }
+                } catch (RuntimeException ignored) {
+                    // o elemento desapareceu entretanto
+                }
+            }
+            if (consent == null) {
+                return;
+            }
+            try {
+                clickElement(consent);
+            } catch (StaleElementReferenceException e) {
+                // o aviso foi redesenhado entretanto: volta a procurá-lo
+            }
+            sleep(500);
+        }
+    }
+
+    /**
      * Espera até existir um elemento visível com o localizador e devolve o último
      * encontrado, que corresponde à janela mais recente.
      *
@@ -442,6 +517,20 @@ public class UserStory8 {
      * @return elemento visível
      */
     private WebElement visible(By locator) {
+        try {
+            return findLastVisible(locator);
+        } catch (TimeoutException e) {
+            throw new TimeoutException("Elemento não apareceu em 30 segundos: " + locator, e);
+        }
+    }
+
+    /**
+     * Procura o último elemento visível com o localizador, esperando até 30 segundos.
+     *
+     * @param locator localizador do elemento
+     * @return elemento visível
+     */
+    private WebElement findLastVisible(By locator) {
         return wait.until(d -> {
             List<WebElement> found = d.findElements(locator);
             WebElement last = null;
@@ -459,12 +548,65 @@ public class UserStory8 {
     }
 
     /**
+     * Devolve a janela de definições visível (a mais recente), ou {@code null} se não houver.
+     *
+     * @param d WebDriver
+     * @return janela visível ou {@code null}
+     */
+    private static WebElement visibleDialog(WebDriver d) {
+        WebElement last = null;
+        for (WebElement e : d.findElements(SETTINGS_DIALOG)) {
+            try {
+                if (e.isDisplayed()) {
+                    last = e;
+                }
+            } catch (RuntimeException ignored) {
+                // a janela desapareceu entretanto
+            }
+        }
+        return last;
+    }
+
+    /**
+     * Espera (até 30 segundos) pelo n-ésimo elemento dentro da janela de definições visível.
+     *
+     * @param locator  localizador relativo à janela
+     * @param position posição do elemento (1 = primeiro)
+     * @return elemento encontrado
+     */
+    private WebElement inDialog(By locator, int position) {
+        try {
+            return wait.until(d -> {
+                WebElement dialog = visibleDialog(d);
+                if (dialog == null) {
+                    return null;
+                }
+                try {
+                    List<WebElement> found = dialog.findElements(locator);
+                    if (found.size() < position || !found.get(position - 1).isDisplayed()) {
+                        return null;
+                    }
+                    return found.get(position - 1);
+                } catch (StaleElementReferenceException e) {
+                    return null; // a janela foi redesenhada: procurar outra vez
+                }
+            });
+        } catch (TimeoutException e) {
+            throw new TimeoutException("Elemento n.º " + position + " não apareceu na janela de definições: "
+                    + locator, e);
+        }
+    }
+
+    /**
      * Destaca um elemento com uma moldura vermelha durante uns instantes,
      * para tornar a execução fácil de acompanhar.
      *
      * @param element elemento a destacar
      */
     private void highlight(WebElement element) {
+        if (element == null) {
+            return;
+        }
         JavascriptExecutor js = (JavascriptExecutor) driver;
         try {
             js.executeScript("arguments[0].style.outline='4px solid red';"

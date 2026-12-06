@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -104,9 +105,13 @@ public class UserStory6 {
     private static final By LANGUAGE_BUTTON =
             By.xpath("//mat-dialog-container//*[contains(@class, 'mat-mdc-menu-trigger')]");
 
-    /** Botão que aceita o aviso de cookies. */
-    private static final By COOKIE_CONSENT_BUTTON =
-            By.xpath("//button[contains(@class, 'fc-cta-consent')]");
+    /**
+     * Botão que aceita o aviso de cookies. O site mostra dois avisos diferentes:
+     * "Consent" (Google) e "We value your privacy" (botão "AGREE").
+     */
+    private static final By COOKIE_CONSENT_BUTTON = By.xpath(
+            "//button[contains(@class, 'fc-cta-consent')"
+            + " or translate(normalize-space(.), 'agre', 'AGRE') = 'AGREE']");
 
     // -------------------------------------------------------------------- estado
 
@@ -134,10 +139,7 @@ public class UserStory6 {
         driver.get(URL);
         wait.until(ExpectedConditions.visibilityOfElementLocated(PLAY_VS_ROBOT_BUTTON));
         sleep(3000);
-        WebElement consent = lastVisible(COOKIE_CONSENT_BUTTON);
-        if (consent != null) {
-            clickElement(consent);
-        }
+        acceptCookiesIfAsked();
     }
 
     // -------------------------------------------------------------- menu Settings
@@ -224,6 +226,9 @@ public class UserStory6 {
      * @param language nome do idioma na lista, por exemplo {@code "Português"} ou {@code "English"}
      */
     public void chooseLanguage(String language) {
+        if (lastVisible(DIALOG) == null) {
+            openSettings(); // o menu pode ter fechado (por exemplo, por causa do aviso de cookies)
+        }
         click(LANGUAGE_BUTTON);
         click(By.xpath("(//*[contains(@class, 'mat-mdc-menu-item')][contains(., '" + language + "')])[1]"));
         sleep(3000);
@@ -254,8 +259,44 @@ public class UserStory6 {
         return state != null && "true".equals(state.getAttribute("aria-checked"));
     }
 
+    /**
+     * Aceita o aviso de cookies, se aparecer. O aviso pode ser redesenhado pelo site
+     * enquanto está a ser clicado, por isso tenta-se até três vezes.
+     */
+    private void acceptCookiesIfAsked() {
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            WebElement consent = lastVisible(COOKIE_CONSENT_BUTTON);
+            if (consent == null) {
+                return;
+            }
+            try {
+                clickElement(consent);
+            } catch (StaleElementReferenceException e) {
+                // o aviso foi redesenhado entretanto: volta a procurá-lo
+            }
+            sleep(500);
+        }
+    }
+
+    /**
+     * Clica num elemento, voltando a procurá-lo se a página o tiver redesenhado
+     * entretanto ({@link StaleElementReferenceException}).
+     *
+     * @param locator localizador do elemento
+     */
     private void click(By locator) {
-        clickElement(wait.until(ExpectedConditions.elementToBeClickable(visible(locator))));
+        for (int attempt = 1; ; attempt++) {
+            acceptCookiesIfAsked(); // o aviso pode aparecer a qualquer momento e tapar a página
+            try {
+                clickElement(wait.until(ExpectedConditions.elementToBeClickable(visible(locator))));
+                return;
+            } catch (StaleElementReferenceException e) {
+                if (attempt == 3) {
+                    throw e;
+                }
+                sleep(500);
+            }
+        }
     }
 
     private void clickElement(WebElement element) {
