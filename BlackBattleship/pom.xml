@@ -61,6 +61,11 @@
         <version>2.0.16</version>
         <scope>test</scope>
     </dependency>
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-java</artifactId>
+        <version>4.27.0</version>
+    </dependency>
 </dependencies>
 <build>
     <plugins>
