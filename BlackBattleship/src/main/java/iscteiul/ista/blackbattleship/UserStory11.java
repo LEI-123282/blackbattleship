@@ -1,3 +1,5 @@
+package iscteiul.ista.blackbattleship;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -21,7 +23,7 @@ public class UserStory11 {
     private final By secaoRegras = By.xpath("//*[contains(text(), 'How to play') or contains(text(), 'Rules') or contains(text(), 'Battleship')]");
 
     /**
-     * Construtor da classe Page Object UserStory11.
+     * Construtor da classe Page Object iscteiul.ista.blackbattleship.UserStory11.
      *
      * @param driver Instância do WebDriver utilizada na sessão de teste.
      */

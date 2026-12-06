@@ -1,3 +1,5 @@
+package iscteiul.ista.blackbattleship;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -21,7 +23,7 @@ public class UserStory16 {
     private final By tituloTorneios = By.xpath("//h1[contains(., 'Tournament') or contains(., 'Torneio')] | //*[contains(text(), 'Tournaments')]");
 
     /**
-     * Construtor da classe Page Object UserStory16.
+     * Construtor da classe Page Object iscteiul.ista.blackbattleship.UserStory16.
      *
      * @param driver Instância do WebDriver utilizada na sessão de teste.
      */

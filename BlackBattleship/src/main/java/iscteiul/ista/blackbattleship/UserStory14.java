@@ -1,3 +1,5 @@
+package iscteiul.ista.blackbattleship;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -22,7 +24,7 @@ public class UserStory14 {
     private final By tabelaRankingLinhas = By.cssSelector("table tbody tr, .leaderboard-item");
 
     /**
-     * Construtor da classe Page Object UserStory14.
+     * Construtor da classe Page Object iscteiul.ista.blackbattleship.UserStory14.
      *
      * @param driver Instância do WebDriver utilizada na sessão de teste.
      */

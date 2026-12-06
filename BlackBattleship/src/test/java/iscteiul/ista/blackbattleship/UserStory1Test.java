@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class UserStory1Test {
 
     private WebDriver driver;
-    private UserStory1 userStory1;
+    private iscteiul.ista.blackbattleship.UserStory1 userStory1;
 
     /**
      * Inicializa o navegador Chrome, maximiza a janela e acede à página do jogo.
@@ -33,7 +33,7 @@ public class UserStory1Test {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
         driver.get("https://papergames.io/en/battleship");
 
-        userStory1 = new UserStory1(driver);
+        userStory1 = new iscteiul.ista.blackbattleship.UserStory1(driver);
     }
 
     /**

@@ -1,4 +1,7 @@
+package iscteiul.ista.blackbattleship;
+
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
@@ -47,6 +50,6 @@ public class UserStory16Test {
     @Test
     public void testAcessoSecaoTorneios() throws InterruptedException {
         userStory16.acederSecaoTorneios();
-        assertTrue(userStory16.paginaTorneiosVisivel(), "A página de torneios deve estar visível.");
+        Assertions.assertTrue(userStory16.paginaTorneiosVisivel(), "A página de torneios deve estar visível.");
     }
 }

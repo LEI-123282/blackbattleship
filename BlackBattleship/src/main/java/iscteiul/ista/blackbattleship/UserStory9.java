@@ -1,3 +1,5 @@
+package iscteiul.ista.blackbattleship;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -23,7 +25,7 @@ public class UserStory9 {
     private final By inviteLinkInput = By.cssSelector("input[readonly], input[value*='papergames.io']");
 
     /**
-     * Construtor da classe Page Object UserStory9.
+     * Construtor da classe Page Object iscteiul.ista.blackbattleship.UserStory9.
      *
      * @param driver Instância do WebDriver utilizada na sessão de teste.
      */
